@@ -174,6 +174,13 @@ public class ChunkScreenPanel extends Panel {
 	public void drawBackground(GuiGraphicsExtractor graphics, Theme theme, int x, int y, int w, int h) {
 		Player player = ClientUtils.getClientPlayer();
 
+		// 26.3: the map background is the minimap cutout texture, which used to be refreshed every frame by the
+		// HUD minimap renderer. While a screen is open the HUD no longer drains that refresh flag, so claims
+		// (and terrain changes) only appeared after closing and reopening this screen. Drain it right here so
+		// the claim screen updates live.
+		FTBChunksClient.INSTANCE.getMinimapRenderer()
+				.refreshMinimapTextureIfNeeded(player.position(), chunkScreen.getDimension());
+
 		// make sure the window is a multiple of the tile amount
 		int maxWidth = getWidth() / FTBChunks.TILES * FTBChunks.TILES;
 		int maxHeight = getHeight() / FTBChunks.TILES * FTBChunks.TILES;

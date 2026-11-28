@@ -1,12 +1,12 @@
 pluginManagement {
 	repositories {
 		mavenLocal()
+		maven { url = 'https://maven.fabricmc.net' }
 		maven { url = 'https://neoforged.forgecdn.net/releases' }
 		gradlePluginPortal()
 	}
 }
 
-// ultimateneo: NeoForge only (Fabric module dropped for the 26.3 port)
-include "common", "neoforge"
+include "common", "fabric", "neoforge"
 
 rootProject.name = 'FTB-Chunks-26.3'
