@@ -46,7 +46,7 @@ tasks.named('runServer', JavaExec).configure {
 
 repositories {
 	maven {
-		url "https://neoforged.forgecdn.net/releases/"
+		url "https://maven.neoforged.net/releases/"
 	}
 }
 
